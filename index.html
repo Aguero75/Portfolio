@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Tony Chikezie | React & Next.js Developer</title>
+    <!-- Google Fonts: Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="assets/IMG_2096.PNG" type="image/x-icon" />
+    <!-- Tailwind CSS v3 + custom config with dark mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4f46e5",
+              secondary: "#0f172a",
+              accent: "#06b6d4",
+              darkBg: "#0f172a",
+              darkSurface: "#1e293b",
+            },
+            fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+            animation: { "fade-in": "fadeIn 0.5s ease-out" },
+            keyframes: {
+              fadeIn: { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      .sidebar-transition {
+        transition: transform 0.3s ease-in-out;
+      }
+      .theme-transition * {
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s;
+      }
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          #fef9e6 0%,
+          #e0f2fe 50%,
+          #f3e8ff 100%
+        );
+      }
+      .dark .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          #1e1b2e 0%,
+          #0f172a 50%,
+          #111827 100%
+        );
+      }
+      .project-card:hover {
+        transform: translateY(-5px);
+        transition: all 0.2s ease;
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans bg-white text-secondary dark:bg-darkBg dark:text-gray-200 theme-transition"
+  >
+    <!-- ========== STICKY TOP NAVIGATION (Desktop + Mobile base) ========== -->
+    <header
+      class="sticky top-0 z-50 bg-white/90 dark:bg-darkBg/90 backdrop-blur-md shadow-sm border-b border-gray-200 dark:border-gray-800"
+    >
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <!-- Logo / Name -->
+          <div class="text-xl font-extrabold text-primary">
+            Tony Chikezie<span class="text-secondary dark:text-gray-300"
+              >.dev</span
+            >
+          </div>
+
+          <!-- Desktop Navigation (visible md:flex) -->
+          <nav class="hidden md:flex items-center gap-7">
+            <a
+              href="#hero"
+              class="font-medium hover:text-primary transition flex items-center gap-2"
+            >
+              <i class="fas fa-house text-lg"></i>Home</a
+            >
+            <a
+              href="#about"
+              class="font-medium hover:text-primary transition flex items-center gap-2"
+            >
+              <i class="fas fa-user text-lg"></i>About</a
+            >
+            <a
+              href="#skills"
+              class="font-medium hover:text-primary transition flex items-center gap-2"
+            >
+              <i class="fas fa-code text-lg"></i>Skills</a
+            >
+            <a
+              href="#projects"
+              class="font-medium hover:text-primary transition flex items-center gap-2"
+            >
+              <i class="fas fa-folder-open text-lg"></i>Projects</a
+            >
+            <a
+              href="#contact"
+              class="font-medium hover:text-primary transition flex items-center gap-2"
+            >
+              <i class="fas fa-envelope text-lg"></i>Contact</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <!-- Dark mode toggle -->
+            <button
+              id="darkModeToggle"
+              class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-secondary dark:text-yellow-300 hover:scale-105 transition"
+              aria-label="Dark mode"
+            >
+              <svg
+                id="darkIcon"
+                class="w-5 h-5 hidden dark:block"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+                ></path>
+              </svg>
+              <svg
+                id="lightIcon"
+                class="w-5 h-5 block dark:hidden"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+
+            <!-- Desktop Download Resume button -->
+            <button
+              id="desktopDownloadBtn"
+              class="hidden md:inline-flex bg-primary text-white font-semibold px-5 py-2 rounded-full hover:bg-primary/80 transition items-center gap-2"
+            >
+              <i class="fas fa-download"></i>Resume
+            </button>
+
+            <!-- Mobile hamburger (opens sidebar) -->
+            <button
+              id="mobileMenuBtn"
+              class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
+              aria-label="Open sidebar"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== MOBILE SIDEBAR NAV (toggle with button) ========== -->
+    <div
+      id="mobileSidebar"
+      class="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-darkSurface shadow-2xl transform -translate-x-full sidebar-transition"
+    >
+      <div class="flex flex-col h-full p-6">
+        <div class="flex justify-between items-center mb-6">
+          <span class="text-xl font-bold text-primary">Menu</span>
+          <button
+            id="closeSidebarBtn"
+            class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div class="text-center mb-6">
+          <div
+            class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-2xl font-bold"
+          >
+            <img
+              src="assets/IMG_2096.PNG"
+              alt="tony"
+              style="border-radius: 50%"
+            />
+          </div>
+          <h3 class="mt-3 font-bold text-lg">Tony Chikezie</h3>
+          <p class="text-primary text-sm">React & Next.js Dev</p>
+        </div>
+        <nav class="flex flex-col gap-4">
+          <a
+            href="#hero"
+            class="sidebar-link py-2 px-4 rounded-lg hover:bg-primary/10 font-medium flex items-center gap-3"
+          >
+            <i class="fas fa-house text-primary"></i>Home
+          </a>
+          <a
+            href="#about"
+            class="sidebar-link py-2 px-4 rounded-lg hover:bg-primary/10 font-medium flex items-center gap-3"
+          >
+            <i class="fas fa-user text-primary"></i>About
+          </a>
+          <a
+            href="#skills"
+            class="sidebar-link py-2 px-4 rounded-lg hover:bg-primary/10 font-medium flex items-center gap-3"
+          >
+            <i class="fas fa-code text-primary"></i>Skills
+          </a>
+          <a
+            href="#projects"
+            class="sidebar-link py-2 px-4 rounded-lg hover:bg-primary/10 font-medium flex items-center gap-3"
+          >
+            <i class="fas fa-folder-open text-primary"></i>Projects
+          </a>
+          <a
+            href="#contact"
+            class="sidebar-link py-2 px-4 rounded-lg hover:bg-primary/10 font-medium flex items-center gap-3"
+          >
+            <i class="fas fa-envelope text-primary"></i>Contact
+          </a>
+        </nav>
+        <div class="mt-auto pt-6">
+          <button
+            id="mobileDownloadBtn"
+            class="w-full bg-primary text-white font-semibold py-2 rounded-full flex items-center justify-center gap-2"
+          >
+            <i class="fas fa-download"></i>Resume (PDF)
+          </button>
+          <div class="flex justify-center gap-5 mt-6">
+            <a
+              href="https://github.com/Aguero75"
+              class="text-gray-500 dark:text-gray-400 text-xl hover:text-primary transition"
+              title="GitHub"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tony-chikezie-454b4b336/"
+              class="text-gray-500 dark:text-gray-400 text-xl hover:text-primary transition"
+              title="LinkedIn"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://x.com/iamtony75"
+              class="text-gray-500 dark:text-gray-400 text-xl hover:text-primary transition"
+              title="Twitter"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      id="sidebarOverlay"
+      class="fixed inset-0 bg-black/50 z-40 hidden"
+    ></div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+      <!-- HERO with 3-color light gradient -->
+      <section
+        id="hero"
+        class="hero-gradient min-h-[85vh] flex items-center justify-center px-6 py-20"
+      >
+        <div class="max-w-4xl text-center animate-fade-in">
+          <div
+            class="inline-block px-4 py-1.5 text-primary font-medium text-sm mb-6 flex items-center gap-2"
+          >
+            <i class="fas fa-sparkles"></i>Crafting digital experiences
+          </div>
+          <h1
+            class="text-5xl md:text-7xl font-extrabold text-secondary dark:text-white tracking-tight"
+          >
+            Hi, I'm Tony <span class="text-primary">Chikezie</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mt-4">
+            React & Next.js Developer
+          </p>
+          <p
+            class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mt-6 text-lg"
+          >
+            Building performant, scalable web applications with modern React
+            patterns and Next.js full-stack capabilities.
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center mt-10">
+            <a
+              href="#projects"
+              class="bg-primary text-white font-semibold px-8 py-3 rounded-full shadow-md hover:bg-primary/80 transition flex items-center gap-2"
+            >
+              <i class="fas fa-briefcase"></i>View Work
+            </a>
+            <a
+              href="#contact"
+              class="border-2 border-primary text-primary font-semibold px-8 py-3 rounded-full hover:bg-primary/10 transition flex items-center gap-2"
+            >
+              <i class="fas fa-envelope"></i>Contact Me
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT, SKILLS, PROJECTS, CONTACT sections (same as before but improved) -->
+      <section id="about" class="py-20 px-6 bg-white dark:bg-darkBg">
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-center mb-12 flex items-center justify-center gap-3"
+          >
+            <i class="fas fa-user text-primary"></i>About Me
+          </h2>
+          <div class="grid md:grid-cols-2 gap-12">
+            <div>
+              <p
+                class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed"
+              >
+                Passionate frontend architect with 3+ years of experience
+                crafting elegant user interfaces and robust frontend solutions.
+                Specialized in React ecosystem, Next.js, TypeScript, and
+                Tailwind CSS.
+              </p>
+              <div class="mt-8 grid grid-cols-2 gap-4">
+                <div
+                  class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl text-center"
+                >
+                  <div class="text-2xl mb-2">
+                    <i class="fas fa-project-diagram text-primary"></i>
+                  </div>
+                  <span class="text-2xl font-bold text-primary">10+</span>
+                  <p class="text-sm">Projects</p>
+                </div>
+                <div
+                  class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl text-center"
+                >
+                  <div class="text-2xl mb-2">
+                    <i class="fas fa-calendar-days text-primary"></i>
+                  </div>
+                  <span class="text-2xl font-bold text-primary">3+</span>
+                  <p class="text-sm">Years</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div
+                class="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg flex items-center gap-2"
+              >
+                <i class="fas fa-rocket text-primary"></i>
+                <span>10+ projects delivered</span>
+              </div>
+              <div
+                class="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg flex items-center gap-2"
+              >
+                <i class="fas fa-mobile-screen text-primary"></i>
+                <span>Responsive expert</span>
+              </div>
+              <div
+                class="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg flex items-center gap-2"
+              >
+                <i class="fas fa-bolt text-primary"></i>
+                <span>Performance</span>
+              </div>
+              <div
+                class="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg flex items-center gap-2"
+              >
+                <i class="fas fa-palette text-primary"></i>
+                <span>UI/UX collaboration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="py-20 px-6 bg-gray-50 dark:bg-gray-900/50">
+        <div class="max-w-5xl mx-auto">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-center mb-12 flex items-center justify-center gap-3"
+          >
+            <i class="fas fa-code text-primary"></i>Tech Stack
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Frontend -->
+            <div class="bg-white dark:bg-darkSurface p-6 rounded-2xl shadow-sm">
+              <h3
+                class="text-xl font-bold text-primary mb-6 flex items-center gap-2"
+              >
+                <i class="fas fa-browser"></i>Frontend
+              </h3>
+              <div class="flex flex-wrap gap-8 justify-center">
+                <!-- React -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/react-javascript-js-framework-facebook-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >React</span
+                  >
+                </div>
+                <!-- Next.js -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/nextjs-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Next.js</span
+                  >
+                </div>
+                <!-- TypeScript -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/typescript-official-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >TypeScript</span
+                  >
+                </div>
+                <!-- Tailwind -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/tailwind-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Tailwind</span
+                  >
+                </div>
+                <!-- SCSS -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/scss2-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >SCSS</span
+                  >
+                </div>
+                <!-- API -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/api-interface-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >API</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Backend / Tools -->
+            <div class="bg-white dark:bg-darkSurface p-6 rounded-2xl shadow-sm">
+              <h3
+                class="text-xl font-bold text-primary mb-6 flex items-center gap-2"
+              >
+                <i class="fas fa-server"></i>Backend / Tools
+              </h3>
+              <div class="flex flex-wrap gap-8 justify-center">
+                <!-- Node.js -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/node-js-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Node.js</span
+                  >
+                </div>
+                <!-- Express.js -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/express-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Express</span
+                  >
+                </div>
+                <!-- Prisma -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/prisma-svgrepo-com.svg"
+                    alt=""
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Prisma</span
+                  >
+                </div>
+                <!-- Vercel -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/vercel-svgrepo-com.svg"
+                    alt="Vercel"
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Vercel</span
+                  >
+                </div>
+                <!-- Git -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/git-svgrepo-com.svg"
+                    alt="Git"
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Git</span
+                  >
+                </div>
+                <!-- Github -->
+                <div
+                  class="skill-icon group flex flex-col items-center gap-3 transition-all duration-200 hover:scale-110"
+                >
+                  <img
+                    src="Photos/github-svgrepo-com.svg"
+                    alt="Github"
+                    class="w-10 h-10"
+                  />
+                  <span
+                    class="text-xs font-medium text-gray-700 dark:text-gray-300"
+                    >Github</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects" class="py-20 px-6 bg-white dark:bg-darkBg">
+        <div class="max-w-6xl mx-auto">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-center mb-12 flex items-center justify-center gap-3"
+          >
+            <i class="fas fa-briefcase text-primary"></i>Featured Projects
+          </h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="project-card bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md"
+            >
+              <div
+                class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-5xl"
+              >
+                <img src="Photos/Screenshot 2026-04-27 093231.png" alt="" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                  <i class="fas fa-store text-primary"></i>Snap Dropdown
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">
+                  Landing page with responsive dropdown
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-arrow-right text-xs"></i>Next.js
+                  </span>
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-palette text-xs"></i>Tailwind
+                  </span>
+                </div>
+                <a
+                  href="https://snap-dropdown.vercel.app/"
+                  class="inline-block mt-4 text-primary font-medium hover:gap-1 transition flex items-center gap-1"
+                  >view project <i class="fas fa-arrow-right text-xs"></i
+                ></a>
+              </div>
+            </div>
+            <div
+              class="project-card bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md"
+            >
+              <div
+                class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-5xl"
+              >
+                <img src="Photos/Screenshot 2026-04-21 154956.png" alt="" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                  <i class="fas fa-bar-chart text-primary"></i>Digital Bank
+                  Landing Page
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">
+                  Mobile first Digital Bank landing page
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-react text-xs"></i>React
+                  </span>
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-chart-line text-xs"></i>Scss
+                  </span>
+                </div>
+                <a
+                  href="https://bank-landing-page-psi.vercel.app/"
+                  class="inline-block mt-4 text-primary font-medium hover:gap-1 transition flex items-center gap-1"
+                  >view project <i class="fas fa-arrow-right text-xs"></i
+                ></a>
+              </div>
+            </div>
+            <div
+              class="project-card bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md"
+            >
+              <div
+                class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-5xl"
+              >
+                <img src="Photos/Screenshot 2026-04-28 214557.png" alt="" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                  <i class="fas fa-pen-fancy text-primary"></i>React Weather App
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">
+                  Simple weather app built with React and styled with Tailwind
+                  CSS
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-arrow-right text-xs"></i>React js
+                  </span>
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-code text-xs"></i> Tailwind CSS
+                  </span>
+                </div>
+                <a
+                  href="https://react-weather-two-cyan.vercel.app/"
+                  class="inline-block mt-4 text-primary font-medium hover:gap-1 transition flex items-center gap-1"
+                  >view project <i class="fas fa-arrow-right text-xs"></i
+                ></a>
+              </div>
+            </div>
+            <div
+              class="project-card bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md"
+            >
+              <div
+                class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-5xl"
+              >
+                <img src="Photos/Screenshot 2026-04-28 214732.png" alt="" />
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                  <i class="fas fa-pen-fancy text-primary"></i>Newsletter signup
+                  page
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">
+                  Newsletter signup page built with Next.js with validation from
+                  Formik
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-arrow-right text-xs"></i>Next.js
+                  </span>
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-code text-xs"></i>Formik
+                  </span>
+                </div>
+                <a
+                  href="https://newsletter-sign-up-form-dusky.vercel.app/"
+                  class="inline-block mt-4 text-primary font-medium hover:gap-1 transition flex items-center gap-1"
+                  >view project <i class="fas fa-arrow-right text-xs"></i
+                ></a>
+              </div>
+            </div>
+            <div
+              class="project-card bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md"
+            >
+              <div
+                class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-5xl"
+              >
+                <img src="assets/Screenshot 2026-05-16 065847.png" alt="" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                  <i class="fas fa-pen-fancy text-primary"></i>HeroWiki
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">
+                  Hero details site built with Next.js and styled with Tailwind
+                  CSS with superhero api
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-arrow-right text-xs"></i>Next.js
+                  </span>
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-code text-xs"></i>API
+                  </span>
+                </div>
+                <a
+                  href="https://herowiki-liart.vercel.app/"
+                  class="inline-block mt-4 text-primary font-medium hover:gap-1 transition flex items-center gap-1"
+                  >view project <i class="fas fa-arrow-right text-xs"></i
+                ></a>
+              </div>
+            </div>
+            <div
+              class="project-card bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md"
+            >
+              <div
+                class="h-40 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-5xl"
+              >
+                <img src="assets/Screenshot 2026-05-20 203325.png" alt="" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                  <i class="fas fa-pen-fancy text-primary"></i>Coffee House
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">
+                  Coffee house landing page built with Next.js and styled with
+                  CSS
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-arrow-right text-xs"></i>Next.js
+                  </span>
+                  <span
+                    class="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded flex items-center gap-1"
+                  >
+                    <i class="fas fa-code text-xs"></i>CSS
+                  </span>
+                </div>
+                <a
+                  href="https://next-coffee-lyart.vercel.app/"
+                  class="inline-block mt-4 text-primary font-medium hover:gap-1 transition flex items-center gap-1"
+                  >view project <i class="fas fa-arrow-right text-xs"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="py-20 px-6 bg-gray-50 dark:bg-gray-900/50">
+        <div class="max-w-4xl mx-auto">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-center mb-6 flex items-center justify-center gap-3"
+          >
+            <i class="fas fa-handshake text-primary"></i>Let's Connect
+          </h2>
+          <p
+            class="text-center text-gray-600 dark:text-gray-400 mb-12 flex items-center justify-center gap-2"
+          >
+            <i class="fas fa-clock text-primary"></i>Send a message and I'll
+            reply within 24h.
+          </p>
+          <div class="bg-white dark:bg-darkSurface rounded-2xl shadow-lg p-8">
+            <form id="contactForm" class="space-y-6">
+              <div>
+                <label
+                  class="block text-sm font-semibold mb-2 flex items-center gap-2"
+                >
+                  <i class="fas fa-user text-primary"></i>Name *
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  required
+                  placeholder="john doe"
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl text-base font-medium text-secondary dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-semibold mb-2 flex items-center gap-2"
+                >
+                  <i class="fas fa-envelope text-primary"></i>Email *
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  placeholder="john@doe.com"
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl text-base font-medium text-secondary dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-semibold mb-2 flex items-center gap-2"
+                >
+                  <i class="fas fa-message text-primary"></i>Message *
+                </label>
+                <textarea
+                  id="message"
+                  rows="4"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl text-base font-medium text-secondary dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500 resize-none"
+                  placeholder="Your message here..."
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-primary/80 flex items-center justify-center gap-2"
+              >
+                <i class="fas fa-paper-plane"></i>Send Message
+              </button>
+              <p id="formStatus" class="text-center text-sm mt-3 hidden"></p>
+            </form>
+            <div
+              class="text-center mt-6 text-sm flex items-center justify-center gap-2"
+            >
+              <i class="fas fa-paper-plane text-primary"></i>
+              Or email
+              <a
+                href="mailto:Tonychikezie75@gmail.com"
+                class="text-primary font-medium"
+                >Tonychikezie75@gmail.com</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bg-white dark:bg-darkBg border-t py-8 px-6">
+        <div
+          class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            © <span id="currentYear"></span> Tony Chikezie. Built with Tailwind
+            CSS.
+          </p>
+          <div class="flex gap-5">
+            <a
+              href="https://github.com/Aguero75"
+              class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-xl"
+              title="GitHub"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tony-chikezie-454b4b336/"
+              class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-xl"
+              title="LinkedIn"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://x.com/iamtony75"
+              class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-xl"
+              title="Twitter"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ========== WHATSAPP FLOATING BUTTON ========== -->
+    <a
+      href="https://wa.me/2349031258330?text=Hi%20Tony,%20I%20would%20like%20to%20connect%20with%20you"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl animate-bounce"
+      title="Chat with us on WhatsApp"
+      aria-label="WhatsApp chat"
+    >
+      <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+      (function () {
+        document.getElementById("currentYear").textContent =
+          new Date().getFullYear();
+        // Dark mode toggle
+        const darkToggle = document.getElementById("darkModeToggle");
+        if (
+          localStorage.theme === "dark" ||
+          (!("theme" in localStorage) &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+        darkToggle.addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          localStorage.theme = document.documentElement.classList.contains(
+            "dark",
+          )
+            ? "dark"
+            : "light";
+        });
+
+        // Mobile sidebar logic
+        const sidebar = document.getElementById("mobileSidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        const openBtn = document.getElementById("mobileMenuBtn");
+        const closeBtn = document.getElementById("closeSidebarBtn");
+        function openSidebar() {
+          sidebar.classList.remove("-translate-x-full");
+          overlay.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+        }
+        function closeSidebar() {
+          sidebar.classList.add("-translate-x-full");
+          overlay.classList.add("hidden");
+          document.body.style.overflow = "";
+        }
+        openBtn.addEventListener("click", openSidebar);
+        closeBtn.addEventListener("click", closeSidebar);
+        overlay.addEventListener("click", closeSidebar);
+        // close sidebar on link click
+        document
+          .querySelectorAll(".sidebar-link")
+          .forEach((link) => link.addEventListener("click", closeSidebar));
+
+        // Download resume dummy PDF
+        function downloadResume() {
+          const dummyPDF =
+            "https://drive.google.com/file/d/1m2R-j64TPh6zywI_oOuEeR20oXO92CEO/view?usp=drive_link";
+          const a = document.createElement("a");
+          a.href = dummyPDF;
+          a.target = "_blank";
+          a.download = "Tony_Chikezie_Resume.pdf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+        document
+          .getElementById("desktopDownloadBtn")
+          ?.addEventListener("click", downloadResume);
+        document
+          .getElementById("mobileDownloadBtn")
+          ?.addEventListener("click", downloadResume);
+
+        // Contact form – opens mail app with name, email, message
+        const form = document.getElementById("contactForm");
+        const statusP = document.getElementById("formStatus");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const msg = document.getElementById("message").value.trim();
+
+          if (!name || !email || !msg) {
+            statusP.textContent = "❌ All fields required.";
+            statusP.classList.remove("hidden", "text-green-600");
+            statusP.classList.add("text-red-600");
+            return;
+          }
+
+          if (!/^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email)) {
+            statusP.textContent = "❌ Valid email needed.";
+            statusP.classList.remove("hidden", "text-green-600");
+            statusP.classList.add("text-red-600");
+            return;
+          }
+
+          // Build mailto link
+          const recipient = "tonychikezie75@gmail.com";
+          const subject = encodeURIComponent(name);
+          const body = encodeURIComponent(`From: ${email}\n\nMessage:\n${msg}`);
+          const mailtoLink = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+          // Open default mail client
+          window.location.href = mailtoLink;
+
+          // Show success message and reset form
+          statusP.textContent = "📧 Opening your mail app...";
+          statusP.classList.remove("hidden", "text-red-600");
+          statusP.classList.add("text-green-600");
+          form.reset();
+
+          setTimeout(() => statusP.classList.add("hidden"), 5000);
+        });
+      })();
+    </script>
+  </body>
+</html>
